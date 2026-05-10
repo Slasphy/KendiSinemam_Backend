@@ -30,7 +30,7 @@ async def video_bul(tip: str, imdb_id: str, sezon: int = 1, bolum: int = 1):
     
     # 2. AŞAMA: GÖRÜNMEZ TARAYICIYLA AVA ÇIK (headless=True yaptık, arka planda gizli çalışacak)
     async with async_playwright() as p:
-        tarayici = await p.chromium.launch(headless=True) 
+        tarayici = await p.chromium.launch(headless=True, args=['--no-sandbox', '--disable-setuid-sandbox'])
         sekme = await tarayici.new_page()
         
         # AĞ DİNLEYİCİSİ
