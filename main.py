@@ -1,4 +1,5 @@
 import sys
+import os
 import asyncio
 from fastapi import FastAPI
 from playwright.async_api import async_playwright
@@ -85,4 +86,8 @@ async def video_bul(tip: str, imdb_id: str, sezon: int = 1, bolum: int = 1):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000)
+    # Render'ın sistemden otomatik atadığı kapı (Port) numarasını alıyoruz
+    port = int(os.environ.get("PORT", 8000))
+    
+    # host="0.0.0.0" yaparak kapıları tüm internete ve dış dünyaya açıyoruz!
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
